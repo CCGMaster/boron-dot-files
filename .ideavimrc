@@ -1,0 +1,179 @@
+" ============================================================
+" Ahmad's IdeaVim config — Neovim-like
+" ============================================================
+
+" ---------- leader ----------
+let mapleader = " "
+let maplocalleader = " "
+
+" ---------- core ----------
+set number
+set relativenumber
+set scrolloff=8
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+set clipboard+=unnamed
+set clipboard+=unnamedplus
+set clipboard+=ideaput
+set ideajoin
+
+" ---------- IdeaVim plugins ----------
+" These mimic your mini.nvim modules where IdeaVim supports equivalents.
+" Some require JetBrains / IdeaVim plugin support.
+
+set surround
+set commentary
+set mini-ai
+set highlightedyank
+set ReplaceWithRegister
+set exchange
+set argtextobj
+set textobj-entire
+set NERDTree
+set which-key
+
+" Optional, install IdeaVim-EasyMotion + AceJump first:
+Plug 'easymotion/vim-easymotion'
+set easymotion
+
+" Optional, if you install vim-sneak support:
+Plug 'justinmk/vim-sneak'
+set sneak
+
+" ---------- pure Vim mappings ----------
+" Use noremap only for actual Vim commands, not <Action>(...).
+
+nnoremap Y y$
+nnoremap <Esc> :nohlsearch<CR>
+
+" Center after half-page movement/search, like your Neovim config.
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+nnoremap n nzzzv
+nnoremap N Nzzzv
+
+" ---------- completion-ish ----------
+" For <Action>(...), use map/imap/nmap/vmap, not noremap.
+
+imap <C-Space> <Action>(CodeCompletion)
+imap <C-y> <Action>(EditorChooseLookupItem)
+
+" ---------- IDEA-like jumping / file navigation ----------
+
+nmap <leader><leader> <Action>(RecentFiles)
+nmap <C-p> <Action>(GotoFile)
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>fr <Action>(RecentFiles)
+nmap <leader>fo <Action>(RecentLocations)
+nmap <leader>fb <Action>(Switcher)
+nmap <leader>fg <Action>(FindInPath)
+nmap <leader>fj <Action>(RecentLocations)
+nmap <leader>fm <Action>(Bookmarks)
+nmap <leader>fd <Action>(ShowErrorDescription)
+nmap <leader>fs <Action>(FileStructurePopup)
+nmap <leader>fS <Action>(GotoSymbol)
+
+" ---------- project/file explorer ----------
+
+nmap <leader>e <Action>(ActivateProjectToolWindow)
+nmap <leader>E <Action>(ProjectViewPopupMenu)
+
+" ---------- buffers / tabs ----------
+
+nmap <S-h> <Action>(PreviousTab)
+nmap <S-l> <Action>(NextTab)
+nmap [b <Action>(PreviousTab)
+nmap ]b <Action>(NextTab)
+
+nmap <leader>bd <Action>(CloseContent)
+nmap <leader>bD <Action>(CloseAllEditorsButActive)
+
+" ---------- splits / windows ----------
+
+nmap <leader>sv <Action>(SplitVertically)
+nmap <leader>sh <Action>(SplitHorizontally)
+nmap <leader>sx <Action>(Unsplit)
+
+nmap <C-h> <Action>(PrevSplitter)
+nmap <C-l> <Action>(NextSplitter)
+
+" JetBrains does not always support exact Vim-style directional split movement.
+" These are useful fallbacks.
+nnoremap <leader>ww <C-w>w
+nmap <leader>wc <Action>(Unsplit)
+nmap <leader>wo <Action>(UnsplitAll)
+
+" ---------- LSP / code navigation ----------
+
+nmap gd <Action>(GotoDeclaration)
+nmap gD <Action>(GotoTypeDeclaration)
+nmap gi <Action>(GotoImplementation)
+nmap go <Action>(GotoTypeDeclaration)
+nmap gr <Action>(FindUsages)
+
+nmap ]m <Action>(MethodDown)
+nmap [m <Action>(MethodUp)
+
+nmap K <Action>(QuickJavaDoc)
+nmap <leader>rn <Action>(RenameElement)
+nmap <leader>ca <Action>(ShowIntentionActions)
+nmap <leader>cf <Action>(ReformatCode)
+
+nmap [d <Action>(GotoPreviousError)
+nmap ]d <Action>(GotoNextError)
+nmap <leader>zz <Action>(ToggleDistractionFreeMode)
+nmap <leader>zZ <Action>(ToggleZenMode)
+nmap <leader>u  <Action>(HideAllWindows)
+" ---------- Git ----------
+
+nmap <leader>gg <Action>(ActivateCommitToolWindow)
+nmap <leader>gb <Action>(Annotate)
+nmap <leader>gc <Action>(CheckinProject)
+nmap <leader>gp <Action>(Vcs.Push)
+nmap <leader>gl <Action>(Vcs.ShowTabbedFileHistory)
+nmap <leader>gf <Action>(Git.Menu)
+nmap <leader>gh <Action>(Vcs.ShowTabbedFileHistory)
+
+" ---- AI Assistant stuff
+nmap <leader>ai <Action>(ActivateAIAssistantToolWindow)
+" ---------- terminal ----------
+
+nmap <leader>tt <Action>(ActivateTerminalToolWindow)
+nmap <leader>tn <Action>(Terminal.OpenInTerminal)
+
+" ---------- search / replace ----------
+
+nmap <leader>/ <Action>(Find)
+nmap <leader>sr <Action>(Replace)
+nmap <leader>sg <Action>(FindInPath)
+
+" ---------- refactor ----------
+
+nmap <leader>rr <Action>(Refactorings.QuickListPopupAction)
+nmap <leader>ri <Action>(Inline)
+nmap <leader>rv <Action>(IntroduceVariable)
+nmap <leader>rs <Action>(ChangeSignature)
+nmap <leader>rm <Action>(ExtractMethod)
+" ---------- comments ----------
+
+nmap gcc <Action>(CommentByLineComment)
+vmap gc <Action>(CommentByLineComment)
+
+" ---------- project panel / NERDTree-like ----------
+" Works best with the Project tool window focused.
+
+nmap <leader>pt <Action>(ActivateProjectToolWindow)
+nmap <leader>ps <Action>(SelectInProjectView)
+
+" ---------- useful IDE actions ----------
+
+nmap <leader>qq <Action>(CloseProject)
+nmap <leader>qa <Action>(Exit)
+nmap <leader>zz <Action>(ToggleDistractionFreeMode)
+nmap <leader>us <Action>(ShowSettings)
+nmap <leader>wh <Action>(HideActiveWindow)
+nmap <leader>wH <Action>(HideAllWindows)
+nmap <leader>we <Action>(FocusEditor)
+nmap <leader>wl <Action>(JumpToLastWindow)
